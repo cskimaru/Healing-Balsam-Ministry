@@ -21,6 +21,45 @@ CONFIG = {
   ],
 }
 
+# ---------------- SHOP PRODUCTS ----------------
+# Edit this list to change the shop. Fields:
+#   id: short unique code · name · cat (must be one of SHOP_CATS) · desc
+#   price: number in KES, or None to show "Price on request"
+#   unit: e.g. "250 g jar" · image: "assets/img/products/xyz.webp" or "" to show an icon
+#   icon: leaf, drop, book, bowl, heart, steth (used when there is no image)
+#   stock: True, or False to show "Out of stock"
+SHOP_CATS = ["Natural Remedies", "Herbal Teas", "Healthy Foods", "Hydrotherapy & Care", "Books & Literature"]
+PRODUCTS = [
+  dict(id="charcoal", name="Activated Charcoal Powder", cat="Natural Remedies", unit="250 g jar", price=None, icon="leaf", image="", stock=True,
+       desc="Food-grade activated charcoal for poultices and home remedies."),
+  dict(id="charcoal-caps", name="Charcoal Capsules", cat="Natural Remedies", unit="60 capsules", price=None, icon="leaf", image="", stock=True,
+       desc="Convenient capsules for the home remedy kit."),
+  dict(id="clay", name="Healing Clay", cat="Natural Remedies", unit="500 g", price=None, icon="leaf", image="", stock=True,
+       desc="Natural clay for packs and poultices."),
+  dict(id="tea-moringa", name="Moringa Leaf Powder", cat="Healthy Foods", unit="200 g", price=None, icon="bowl", image="", stock=True,
+       desc="Nutrient-rich moringa, locally grown and dried."),
+  dict(id="tea-herbal", name="Herbal Tea Blend", cat="Herbal Teas", unit="100 g", price=None, icon="drop", image="", stock=True,
+       desc="A soothing caffeine-free blend of local herbs."),
+  dict(id="tea-lemongrass", name="Lemongrass Tea", cat="Herbal Teas", unit="100 g", price=None, icon="drop", image="", stock=True,
+       desc="Fragrant dried lemongrass for a refreshing caffeine-free tea."),
+  dict(id="flax", name="Ground Flaxseed", cat="Healthy Foods", unit="500 g", price=None, icon="bowl", image="", stock=True,
+       desc="For healthy baking, porridge and plant-based recipes."),
+  dict(id="fomentation", name="Fomentation Cloths (set of 2)", cat="Hydrotherapy & Care", unit="set", price=None, icon="drop", image="", stock=True,
+       desc="Wool-blend cloths for hot fomentation treatments."),
+  dict(id="hwb", name="Hot Water Bottle", cat="Hydrotherapy & Care", unit="each", price=None, icon="drop", image="", stock=True,
+       desc="For warm compresses and comfort treatments."),
+  dict(id="massage-oil", name="Massage Oil", cat="Hydrotherapy & Care", unit="100 ml", price=None, icon="heart", image="", stock=True,
+       desc="Plant-based oil for therapeutic massage."),
+  dict(id="bp", name="Digital Blood Pressure Monitor", cat="Hydrotherapy & Care", unit="each", price=None, icon="steth", image="", stock=True,
+       desc="Check your blood pressure at home."),
+  dict(id="moh", name="The Ministry of Healing (book)", cat="Books & Literature", unit="paperback", price=None, icon="book", image="", stock=True,
+       desc="The classic guide to health, healing and Christ's method of ministry."),
+  dict(id="cod", name="Counsels on Diet and Foods (book)", cat="Books & Literature", unit="paperback", price=None, icon="book", image="", stock=True,
+       desc="Bible-based counsel on healthful eating."),
+  dict(id="remedy-guide", name="Home Remedies Handbook", cat="Books & Literature", unit="booklet", price=None, icon="book", image="", stock=True,
+       desc="Step-by-step guide to simple natural treatments at home."),
+]
+
 def tel(): return CONFIG["phone"].replace(" ","")
 def email_li(): return f'<li><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></li>' if CONFIG["email"] else ""
 def ph(key):
@@ -55,7 +94,7 @@ def photo(caption): return f'<div class="photo reveal"><div>{icon("leaf")}<span>
 LOGO = '<img src="assets/img/logo.webp" width="46" height="46" alt="Healing Balsam Ministry logo">'
 
 NAV = [("index.html","Home"),("about.html","About"),("ministries.html","Ministries"),("training.html","Training"),
-       ("events.html","Outreach & Events"),("media.html","Media"),("contact.html","Contact")]
+       ("events.html","Events"),("shop.html","Shop"),("media.html","Media"),("contact.html","Contact")]
 
 def page(fname, title, desc, body):
     links = "".join(f'<li><a href="{h}"{" class=active" if h==fname else ""}>{t}</a></li>' for h,t in NAV)
@@ -134,6 +173,18 @@ def ministry_cards(n=9, more=True):
 PILLARS = [("N","Nutrition","Whole, plant-based foods"),("E","Exercise","Daily active living"),("W","Water","Inside and out"),("S","Sunlight","Fresh life and vitamin D"),
            ("T","Temperance","Balance and abstinence from harm"),("A","Air","Pure, fresh air and deep breathing"),("R","Rest","Sleep and Sabbath renewal"),("T","Trust in God","The source of all healing")]
 
+import json, html as _h
+def kes(v): return "Price on request" if v is None else f"KES {v:,}"
+def product_card(x, mini=False):
+    pic = f'<img src="{x["image"]}" alt="{_h.escape(x["name"])}" width="400" height="300" loading="lazy" decoding="async">' if x["image"] else f'<div class="pimg-icon">{icon(x["icon"])}</div>'
+    btn = (f'<a class="btn outline" href="shop.html#{x["id"]}" style="padding:9px 16px;font-size:.9rem">View</a>' if mini else
+           (f'<button class="btn add" type="button" data-id="{x["id"]}" style="padding:10px 18px;font-size:.92rem">Add to order</button>' if x["stock"] else '<span class="tag" style="margin:0">Out of stock</span>'))
+    return f"""<article class="product reveal" id="{x["id"]}" data-cat="{x["cat"]}">
+ <div class="pimg c{SHOP_CATS.index(x["cat"])}">{pic}</div>
+ <div class="pbody"><small class="pcat">{x["cat"]}</small><h3>{x["name"]}</h3><p>{x["desc"]}</p>
+ <div class="pfoot"><div><b class="price">{kes(x["price"])}</b><small>{x["unit"]}</small></div>{btn}</div></div></article>"""
+
+
 # ---------------- HOME ----------------
 home = f'''
 <section class="hero"><div class="container">
@@ -181,6 +232,11 @@ home = f'''
   <div class="step reveal"><h3>Minister to needs</h3><p>We teach practical health, cooking and natural treatments that change lives.</p></div>
   <div class="step reveal"><h3>Bid them follow</h3><p>Once trust is won, we share the hope and healing found in Jesus.</p></div>
  </div>
+</div></section>
+
+<section><div class="container">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px"><div><span class="eyebrow">Healing Balsam Shop</span><h2 style="margin:0">Natural remedies &amp; health supplies</h2></div><a class="btn" href="shop.html">Visit the shop →</a></div>
+ <div class="grid g4">{"".join(product_card(x, mini=True) for x in PRODUCTS[:4])}</div>
 </div></section>
 
 <section class="alt"><div class="container split">
@@ -375,6 +431,38 @@ media = hero("Media Library","Sermons, health lessons and outreach reports from 
 </div></section>
 ''' + cta()
 
+# ---------------- SHOP ----------------
+shop_data = json.dumps({x["id"]:{"name":x["name"],"price":x["price"],"unit":x["unit"]} for x in PRODUCTS})
+shop = hero("Healing Balsam Shop","Natural remedies, herbal teas, healthy foods, hydrotherapy supplies and health books. Every purchase supports the medical missionary work.","Shop") + f'''
+<section><div class="container">
+ <div class="howbuy reveal">
+  <div><b>1</b><span>Add items to your order</span></div><div><b>2</b><span>Send the order on WhatsApp</span></div>
+  <div><b>3</b><span>We confirm the price &amp; delivery</span></div><div><b>4</b><span>Pay via M-Pesa Till <b>{CONFIG["till"]}</b></span></div>
+ </div>
+ <div class="chips" role="group" aria-label="Filter products"><button class="chip on" data-f="all">All</button>{"".join(f'<button class="chip" data-f="{c}">{c}</button>' for c in SHOP_CATS)}</div>
+ <div class="grid g4 products">{"".join(product_card(x) for x in PRODUCTS)}</div>
+ <p class="disclaimer">Products are offered to support healthy living and are not intended to diagnose, treat or cure any disease. For serious or ongoing conditions, please see a qualified health professional.</p>
+</div></section>
+
+<button class="cart-fab" type="button" aria-label="View your order" hidden>{icon("bowl")}<span>Your order</span><b class="cart-count">0</b></button>
+<div class="cart-backdrop" hidden></div>
+<aside class="cart" aria-label="Your order" aria-hidden="true">
+ <div class="cart-head"><h3 style="margin:0">Your order</h3><button type="button" class="cart-close" aria-label="Close">✕</button></div>
+ <div class="cart-items"></div>
+ <div class="cart-total"></div>
+ <form class="cart-form">
+  <label for="c1">Your name</label><input id="c1" name="name" required>
+  <label for="c2">Phone</label><input id="c2" name="phone" required inputmode="tel">
+  <label for="c3">Delivery</label><select id="c3" name="delivery"><option>Pick up</option><option>Deliver to me (courier / matatu parcel)</option></select>
+  <label for="c4">Town / delivery location</label><input id="c4" name="location">
+  <button class="btn gold" type="submit" style="width:100%;justify-content:center">Send order on WhatsApp</button>
+  <p class="cart-note">We'll confirm availability, final price and delivery cost on WhatsApp. Then pay with M-Pesa <b>Buy Goods Till {CONFIG["till"]}</b>.</p>
+ </form>
+</aside>
+<script>window.SHOP={{"wa":"{CONFIG["whatsapp"]}","till":"{CONFIG["till"]}","items":{shop_data}}};</script>
+<script src="assets/shop.js" defer></script>
+''' + cta("Buying for your church or health ministry?","We supply remedy kits, literature and supplies in bulk for churches, health expos and training groups.",("https://wa.me/"+CONFIG["whatsapp"],"Ask about bulk orders"))
+
 # ---------------- GIVE ----------------
 give = hero("Support the Work","Your gift takes free health care, training and the hope of the gospel to people who need it most.","Give") + f'''
 <section><div class="container">
@@ -469,6 +557,7 @@ PAGES = {
  "training.html":("Training","Medical missionary training in natural remedies, hydrotherapy, nutrition and health evangelism.",training),
  "events.html":("Outreach & Events","Upcoming medical camps, health seminars and workshops.",events),
  "media.html":("Media","Videos, sermons and health lessons.",media),
+ "shop.html":("Shop","Natural remedies, herbal teas, healthy foods, hydrotherapy supplies and health books. Order on WhatsApp, pay via M-Pesa.",shop),
  "give.html":("Give","Support medical missionary work in Kenya.",give),
  "contact.html":("Contact","Invite us, volunteer, or send a prayer request.",contact),
 }

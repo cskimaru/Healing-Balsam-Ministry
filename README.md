@@ -5,7 +5,7 @@
 A fast static website (plain HTML, CSS and a little JavaScript, with no frameworks) for Healing Balsam Ministry.
 
 ## Pages
-Home · About · Ministries · Training · Outreach & Events · Media · Give · Contact
+Home · About · Ministries · Training · Events · Shop · Media · Give · Contact
 
 ## Editing
 All pages are generated from **`build.py`**:
@@ -16,6 +16,16 @@ All pages are generated from **`build.py`**:
 
 Anything shown on the site with a **yellow dashed highlight** is a placeholder to replace.
 Images live in `assets/img/`. Use `.webp` files about 1200px wide to keep the site fast.
+
+## Shop
+Products are listed in `PRODUCTS` near the top of `build.py`. For each product you can set:
+- `price`: a number in KES, or `None` to show "Price on request"
+- `stock`: `False` to show "Out of stock"
+- `image`: e.g. `"assets/img/products/charcoal.webp"` (square or 4:3, about 600px wide), or leave it empty to show an icon
+
+To add a product, copy one line, give it a new `id`, edit it, then run `python3 build.py`.
+Customers fill a cart, send the order to the ministry's WhatsApp, and pay via M-Pesa Till after the total is confirmed.
+The site never handles payments or stores customer data.
 
 ## Publishing on GitHub Pages (free)
 1. Go to the repository's **Settings → Pages**.
