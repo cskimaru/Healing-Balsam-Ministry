@@ -28,36 +28,79 @@ CONFIG = {
 #   unit: e.g. "250 g jar" · image: "assets/img/products/xyz.webp" or "" to show an icon
 #   icon: leaf, drop, book, bowl, heart, steth (used when there is no image)
 #   stock: True, or False to show "Out of stock"
-SHOP_CATS = ["Natural Remedies", "Herbal Teas", "Healthy Foods", "Hydrotherapy & Care", "Books & Literature"]
+SHOP_CATS = ['Herbs & Spices', 'Oils & Butters', 'Clays & Charcoal', 'Healthy Foods', 'Extracts & Gels', 'Hydrotherapy & Care', 'Books & Literature']
 PRODUCTS = [
-  dict(id="charcoal", name="Activated Charcoal Powder", cat="Natural Remedies", unit="250 g jar", price=None, icon="leaf", image="", stock=True,
-       desc="Food-grade activated charcoal for poultices and home remedies."),
-  dict(id="charcoal-caps", name="Charcoal Capsules", cat="Natural Remedies", unit="60 capsules", price=None, icon="leaf", image="", stock=True,
-       desc="Convenient capsules for the home remedy kit."),
-  dict(id="clay", name="Healing Clay", cat="Natural Remedies", unit="500 g", price=None, icon="leaf", image="", stock=True,
-       desc="Natural clay for packs and poultices."),
-  dict(id="tea-moringa", name="Moringa Leaf Powder", cat="Healthy Foods", unit="200 g", price=None, icon="bowl", image="", stock=True,
-       desc="Nutrient-rich moringa, locally grown and dried."),
-  dict(id="tea-herbal", name="Herbal Tea Blend", cat="Herbal Teas", unit="100 g", price=None, icon="drop", image="", stock=True,
-       desc="A soothing caffeine-free blend of local herbs."),
-  dict(id="tea-lemongrass", name="Lemongrass Tea", cat="Herbal Teas", unit="100 g", price=None, icon="drop", image="", stock=True,
-       desc="Fragrant dried lemongrass for a refreshing caffeine-free tea."),
-  dict(id="flax", name="Ground Flaxseed", cat="Healthy Foods", unit="500 g", price=None, icon="bowl", image="", stock=True,
-       desc="For healthy baking, porridge and plant-based recipes."),
-  dict(id="fomentation", name="Fomentation Cloths (set of 2)", cat="Hydrotherapy & Care", unit="set", price=None, icon="drop", image="", stock=True,
-       desc="Wool-blend cloths for hot fomentation treatments."),
-  dict(id="hwb", name="Hot Water Bottle", cat="Hydrotherapy & Care", unit="each", price=None, icon="drop", image="", stock=True,
-       desc="For warm compresses and comfort treatments."),
-  dict(id="massage-oil", name="Massage Oil", cat="Hydrotherapy & Care", unit="100 ml", price=None, icon="heart", image="", stock=True,
-       desc="Plant-based oil for therapeutic massage."),
-  dict(id="bp", name="Digital Blood Pressure Monitor", cat="Hydrotherapy & Care", unit="each", price=None, icon="steth", image="", stock=True,
-       desc="Check your blood pressure at home."),
-  dict(id="moh", name="The Ministry of Healing (book)", cat="Books & Literature", unit="paperback", price=None, icon="book", image="", stock=True,
+  # --- Herbs & Spices ---
+  dict(id='hyssop', name='Hyssop (dried)', cat='Herbs & Spices', unit='50 g', price=None, icon='leaf', image="", stock=True,
+       desc='Dried hyssop leaves for herbal tea.'),
+  dict(id='oregano', name='Oregano (dried)', cat='Herbs & Spices', unit='50 g', price=None, icon='leaf', image="", stock=True,
+       desc='Aromatic dried oregano for cooking and teas.'),
+  dict(id='turmeric', name='Turmeric Powder', cat='Herbs & Spices', unit='250 g', price=None, icon='leaf', image="", stock=True,
+       desc='Ground turmeric root for cooking and golden milk.'),
+  dict(id='ginger', name='Ginger Powder', cat='Herbs & Spices', unit='250 g', price=None, icon='leaf', image="", stock=True,
+       desc='Ground ginger root for teas and recipes.'),
+  dict(id='cinnamon', name='Cinnamon Sticks', cat='Herbs & Spices', unit='100 g', price=None, icon='leaf', image="", stock=True,
+       desc='Whole cinnamon bark for teas and baking.'),
+  dict(id='moringa', name='Moringa Leaf Powder', cat='Herbs & Spices', unit='200 g', price=None, icon='leaf', image="", stock=True,
+       desc='Nutrient-rich dried moringa leaves.'),
+  dict(id='ginseng', name='Ginseng', cat='Herbs & Spices', unit='50 g', price=None, icon='leaf', image="", stock=True,
+       desc='Dried ginseng root.'),
+  dict(id='herbal-tea', name='Herbal Tea Blend', cat='Herbs & Spices', unit='100 g', price=None, icon='drop', image="", stock=True,
+       desc='A caffeine-free blend of local herbs.'),
+  # --- Oils & Butters ---
+  dict(id='shea-butter', name='Shea Butter (raw)', cat='Oils & Butters', unit='250 g', price=None, icon='heart', image="", stock=True,
+       desc='Unrefined shea butter for skin and hair.'),
+  dict(id='cocoa-butter', name='Cocoa Butter', cat='Oils & Butters', unit='250 g', price=None, icon='heart', image="", stock=True,
+       desc='Natural cocoa butter for skin care and home-made balms.'),
+  dict(id='coconut-oil', name='Virgin Coconut Oil', cat='Oils & Butters', unit='500 ml', price=None, icon='heart', image="", stock=True,
+       desc='Cold-pressed coconut oil for cooking and skin care.'),
+  dict(id='castor-oil', name='Castor Oil', cat='Oils & Butters', unit='250 ml', price=None, icon='heart', image="", stock=True,
+       desc='Cold-pressed castor oil for packs and hair care.'),
+  dict(id='massage-oil', name='Massage Oil', cat='Oils & Butters', unit='100 ml', price=None, icon='heart', image="", stock=True,
+       desc='Plant-based oil for therapeutic massage.'),
+  # --- Clays & Charcoal ---
+  dict(id='charcoal', name='Activated Charcoal Powder', cat='Clays & Charcoal', unit='250 g', price=None, icon='drop', image="", stock=True,
+       desc='Food-grade activated charcoal for poultices and home remedies.'),
+  dict(id='charcoal-caps', name='Charcoal Capsules', cat='Clays & Charcoal', unit='60 capsules', price=None, icon='drop', image="", stock=True,
+       desc='Activated charcoal in convenient capsules.'),
+  dict(id='bentonite', name='Bentonite Clay', cat='Clays & Charcoal', unit='500 g', price=None, icon='drop', image="", stock=True,
+       desc='Natural clay for packs and poultices.'),
+  # --- Healthy Foods ---
+  dict(id='oats', name='Oat Flakes', cat='Healthy Foods', unit='1 kg', price=None, icon='bowl', image="", stock=True,
+       desc='Whole oat flakes for porridge and baking.'),
+  dict(id='peanut-butter', name='Peanut Butter (no additives)', cat='Healthy Foods', unit='400 g', price=None, icon='bowl', image="", stock=True,
+       desc='Pure ground peanuts. No sugar, no added oil.'),
+  dict(id='coconut-flakes', name='Coconut Flakes', cat='Healthy Foods', unit='250 g', price=None, icon='bowl', image="", stock=True,
+       desc='Dried coconut for baking, granola and toppings.'),
+  dict(id='flax', name='Ground Flaxseed', cat='Healthy Foods', unit='500 g', price=None, icon='bowl', image="", stock=True,
+       desc='For healthy baking, porridge and plant-based recipes.'),
+  dict(id='dried-fruit', name='Dried Fruit Mix', cat='Healthy Foods', unit='250 g', price=None, icon='bowl', image="", stock=True,
+       desc='Naturally sweet dried fruit with no added sugar.'),
+  dict(id='honey', name='Pure Honey', cat='Healthy Foods', unit='500 g', price=None, icon='bowl', image="", stock=True,
+       desc='Natural raw honey.'),
+  dict(id='jaggery', name='Jaggery (natural cane sugar)', cat='Healthy Foods', unit='500 g', price=None, icon='bowl', image="", stock=True,
+       desc='Unrefined cane sugar, a better choice than white sugar.'),
+  dict(id='sea-salt', name='Celtic Sea Salt', cat='Healthy Foods', unit='500 g', price=None, icon='bowl', image="", stock=True,
+       desc='Unrefined mineral-rich sea salt.'),
+  # --- Extracts & Gels ---
+  dict(id='aloe-gel', name='Aloe Vera Gel', cat='Extracts & Gels', unit='250 ml', price=None, icon='drop', image="", stock=True,
+       desc='Soothing aloe gel for the skin.'),
+  dict(id='cucumber-extract', name='Cucumber Extract', cat='Extracts & Gels', unit='100 ml', price=None, icon='drop', image="", stock=True,
+       desc='Cooling natural extract for skin care.'),
+  # --- Hydrotherapy & Care ---
+  dict(id='fomentation', name='Fomentation Cloths (set of 2)', cat='Hydrotherapy & Care', unit='set', price=None, icon='drop', image="", stock=True,
+       desc='Wool-blend cloths for hot fomentation treatments.'),
+  dict(id='hwb', name='Hot Water Bottle', cat='Hydrotherapy & Care', unit='each', price=None, icon='drop', image="", stock=True,
+       desc='For warm compresses and comfort treatments.'),
+  dict(id='bp', name='Digital Blood Pressure Monitor', cat='Hydrotherapy & Care', unit='each', price=None, icon='steth', image="", stock=True,
+       desc='Check your blood pressure at home.'),
+  # --- Books & Literature ---
+  dict(id='moh', name='The Ministry of Healing (book)', cat='Books & Literature', unit='paperback', price=None, icon='book', image="", stock=True,
        desc="The classic guide to health, healing and Christ's method of ministry."),
-  dict(id="cod", name="Counsels on Diet and Foods (book)", cat="Books & Literature", unit="paperback", price=None, icon="book", image="", stock=True,
-       desc="Bible-based counsel on healthful eating."),
-  dict(id="remedy-guide", name="Home Remedies Handbook", cat="Books & Literature", unit="booklet", price=None, icon="book", image="", stock=True,
-       desc="Step-by-step guide to simple natural treatments at home."),
+  dict(id='cod', name='Counsels on Diet and Foods (book)', cat='Books & Literature', unit='paperback', price=None, icon='book', image="", stock=True,
+       desc='Bible-based counsel on healthful eating.'),
+  dict(id='remedy-guide', name='Home Remedies Handbook', cat='Books & Literature', unit='booklet', price=None, icon='book', image="", stock=True,
+       desc='Step-by-step guide to simple natural treatments at home.'),
 ]
 
 def tel(): return CONFIG["phone"].replace(" ","")
@@ -236,7 +279,7 @@ home = f'''
 
 <section><div class="container">
  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px"><div><span class="eyebrow">Healing Balsam Shop</span><h2 style="margin:0">Natural remedies &amp; health supplies</h2></div><a class="btn" href="shop.html">Visit the shop →</a></div>
- <div class="grid g4">{"".join(product_card(x, mini=True) for x in PRODUCTS[:4])}</div>
+ <div class="grid g4">{"".join(product_card(x, mini=True) for x in [next(p for p in PRODUCTS if p["cat"]==c) for c in SHOP_CATS[:4]])}</div>
 </div></section>
 
 <section class="alt"><div class="container split">
@@ -433,14 +476,16 @@ media = hero("Media Library","Sermons, health lessons and outreach reports from 
 
 # ---------------- SHOP ----------------
 shop_data = json.dumps({x["id"]:{"name":x["name"],"price":x["price"],"unit":x["unit"]} for x in PRODUCTS})
-shop = hero("Healing Balsam Shop","Natural remedies, herbal teas, healthy foods, hydrotherapy supplies and health books. Every purchase supports the medical missionary work.","Shop") + f'''
+shop = hero("Healing Balsam Shop","Herbs and spices, natural oils and butters, clays and charcoal, healthy foods, hydrotherapy supplies and health books. Every purchase supports the medical missionary work.","Shop") + f'''
 <section><div class="container">
  <div class="howbuy reveal">
   <div><b>1</b><span>Add items to your order</span></div><div><b>2</b><span>Send the order on WhatsApp</span></div>
   <div><b>3</b><span>We confirm the price &amp; delivery</span></div><div><b>4</b><span>Pay via M-Pesa Till <b>{CONFIG["till"]}</b></span></div>
  </div>
+ <input class="shop-search" type="search" placeholder="Search products… e.g. charcoal, moringa, shea" aria-label="Search products">
  <div class="chips" role="group" aria-label="Filter products"><button class="chip on" data-f="all">All</button>{"".join(f'<button class="chip" data-f="{c}">{c}</button>' for c in SHOP_CATS)}</div>
  <div class="grid g4 products">{"".join(product_card(x) for x in PRODUCTS)}</div>
+ <p class="no-results" hidden>No products match your search. <a href="https://wa.me/{CONFIG["whatsapp"]}">Ask us on WhatsApp</a>. We may still have it.</p>
  <p class="disclaimer">Products are offered to support healthy living and are not intended to diagnose, treat or cure any disease. For serious or ongoing conditions, please see a qualified health professional.</p>
 </div></section>
 
