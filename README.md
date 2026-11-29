@@ -2,7 +2,7 @@
 
 *Learn · Practice · Apply. For a healthier, better life.*
 
-A fast static website (plain HTML, CSS and a little JavaScript, with no frameworks) for Healing Balsam Ministry, led by Kennedy Onyango.
+A fast static website (plain HTML, CSS and a little JavaScript, with no frameworks) for Healing Balsam Ministry.
 
 ## Pages
 Home · About · Ministries · Training · Outreach & Events · Media · Give · Contact

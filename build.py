@@ -5,8 +5,7 @@ Anything shown on the site with a yellow dashed highlight is a placeholder to re
 
 CONFIG = {
   "name": "Healing Balsam Ministry",
-  "leader": "Kennedy Onyango",
-  "phone": "+254 7XX XXX XXX",          # e.g. "+254 712 345 678"
+    "phone": "+254 7XX XXX XXX",          # e.g. "+254 712 345 678"
   "whatsapp": "2547XXXXXXXX",            # digits only, used for the WhatsApp link
   "email": "info@EXAMPLE.org",          # replace with the real address
   "location": "Kenya",                   # e.g. "Iten, Elgeyo Marakwet, Kenya"
@@ -141,7 +140,7 @@ home = f'''
  <div>
   <span class="eyebrow">Healing Balsam Ministry · Kenya</span>
   <h1>For a healthier,<br>better life.</h1>
-  <p class="lead">Healing Balsam Ministry, led by {CONFIG["leader"]}, follows Christ's own method: we mingle with people, meet their health needs, win their confidence, and then invite them to follow Jesus.</p>
+  <p class="lead">Healing Balsam Ministry is a family of medical missionaries, health workers and volunteers who follow Christ's own method: we mingle with people, meet their health needs, win their confidence, and then invite them to follow Jesus.</p>
   <div class="verse">“What? know ye not that your body is the temple of the Holy Ghost which is in you?”<cite>1 Corinthians 6:19</cite></div>
   <div class="motto" style="margin-bottom:26px"><span>Learn</span><span>Practice</span><span>Apply</span></div>
   <div class="btn-row"><a class="btn gold" href="events.html">Join the current studies</a><a class="btn ghost" href="ministries.html">Our ministries</a></div>
@@ -191,7 +190,7 @@ home = f'''
   <p class="lead">Sermons, health talks, natural remedy demonstrations and outreach reports from the field.</p>
   <div class="btn-row"><a class="btn" href="media.html">Media library</a><a class="btn outline" href="{CONFIG["youtube"]}" target="_blank" rel="noopener">Subscribe</a></div>
  </div>
- <a class="video reveal" href="{CONFIG["youtube"]}" target="_blank" rel="noopener"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0f2e24"><path d="M8 5v14l11-7z"/></svg></div><div class="cap">Kennedy Onyango on YouTube</div></a>
+ <a class="video reveal" href="{CONFIG["youtube"]}" target="_blank" rel="noopener"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0f2e24"><path d="M8 5v14l11-7z"/></svg></div><div class="cap">Healing Balsam Ministry on YouTube</div></a>
 </div></section>
 
 <section class="dark"><div class="container center">
@@ -228,13 +227,13 @@ about = hero("About Healing Balsam Ministry","A self-supporting medical missiona
 </div></section>
 
 <section><div class="container split">
- {photo("Kennedy Onyango portrait")}
+ {photo("Ministry team at an outreach")}
  <div class="reveal">
-  <span class="eyebrow">Leadership</span><h2>{CONFIG["leader"]}</h2>
-  <p class="lead">Founder &amp; Director</p>
-  <p>{CONFIG["leader"]} leads Healing Balsam Ministry with a passion for the medical missionary work. He teaches health principles, natural remedies and the gospel, and shares this work with thousands through his YouTube channel.</p>
-  <p><span class="ph">Add a short biography: background, training, family, and his calling to medical missionary work.</span></p>
-  <a class="btn outline" href="{CONFIG["youtube"]}" target="_blank" rel="noopener">Watch his teachings</a>
+  <span class="eyebrow">Our team</span><h2>Many hands, one mission</h2>
+  <p class="lead">Medical missionaries, health workers, Bible workers and volunteers serving together.</p>
+  <p>Healing Balsam Ministry is the work of a team, not one person. Together we teach health principles, natural remedies and the gospel, and we share the work with thousands through our YouTube channel. Everyone who learns with us is invited to practise and apply what they learn, and then to train others.</p>
+  <p><span class="ph">Optional: add the team's roles (coordinators, trainers, health workers) here.</span></p>
+  <a class="btn outline" href="{CONFIG["youtube"]}" target="_blank" rel="noopener">Watch our teachings</a>
  </div>
 </div></section>
 
@@ -363,7 +362,7 @@ if vids:
 else:
     topics = ["Health talks","Natural remedies","Hydrotherapy demos","Sermons","Cooking","Outreach reports"]
     vgrid = "".join(f'<a class="video reveal" href="{CONFIG["youtube"]}" target="_blank" rel="noopener"><div class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0f2e24"><path d="M8 5v14l11-7z"/></svg></div><div class="cap">{t}</div></a>' for t in topics)
-media = hero("Media Library","Sermons, health lessons and outreach reports from Kennedy Onyango and the Healing Balsam team.","Media") + f'''
+media = hero("Media Library","Sermons, health lessons and outreach reports from the Healing Balsam Ministry team.","Media") + f'''
 <section><div class="container">
  <div class="center" style="margin-bottom:40px"><span class="eyebrow">Videos</span><h2>Watch &amp; learn</h2><p class="lead">New videos go up regularly on our YouTube channel. Subscribe so you don't miss one.</p></div>
  <div class="grid g3">{vgrid}</div>
@@ -457,7 +456,7 @@ contact = hero("Contact Us","Invite us, volunteer with us, send a prayer request
 '''
 
 PAGES = {
- "index.html":("Home","Healing Balsam Ministry: medical missionary work, health evangelism, natural remedies and free medical camps in Kenya, led by Kennedy Onyango.",home),
+ "index.html":("Home","Healing Balsam Ministry: medical missionary work, health evangelism, natural remedies and free medical camps in Kenya.",home),
  "about.html":("About","The story, mission, vision and leadership of Healing Balsam Ministry.",about),
  "ministries.html":("Ministries","Medical camps, hydrotherapy, cooking classes, health evangelism and home visits.",ministries),
  "training.html":("Training","Medical missionary training in natural remedies, hydrotherapy, nutrition and health evangelism.",training),
