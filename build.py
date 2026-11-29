@@ -103,6 +103,8 @@ PRODUCTS = [
        desc='Step-by-step guide to simple natural treatments at home.'),
 ]
 
+import hashlib, glob as _g
+VER = hashlib.md5(b"".join(open(f,"rb").read() for f in sorted(_g.glob("assets/*.*")+_g.glob("assets/img/*.*")))).hexdigest()[:8]
 def tel(): return CONFIG["phone"].replace(" ","")
 def email_li(): return f'<li><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></li>' if CONFIG["email"] else ""
 def ph(key):
@@ -134,7 +136,7 @@ PRO = dict(src="assets/img/prophecy-studies.webp", srcset="assets/img/prophecy-s
 EVENT_DATES = 'data-start="2026-11-29" data-end="2026-12-05"'
 def photo(caption): return f'<div class="photo reveal"><div>{icon("leaf")}<span>Photo: {caption}</span></div></div>'
 
-LOGO = '<img src="assets/img/logo.webp" width="48" height="48" alt="Healing Balsam Ministry logo">'
+LOGO = f'<img src="assets/img/logo-soft.webp?v={VER}" width="48" height="48" alt="Healing Balsam Ministry logo">'
 
 NAV = [("index.html","Home"),("about.html","About"),("ministries.html","Ministries"),("training.html","Training"),
        ("events.html","Events"),("shop.html","Shop"),("media.html","Media"),("contact.html","Contact")]
@@ -153,12 +155,12 @@ def page(fname, title, desc, body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{CONFIG["name"]}">
 <meta property="og:title" content="{title} | {CONFIG["name"]}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{CONFIG["site_url"]}assets/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png?v={VER}"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v={VER}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/style.css?v={VER}">
+<script src="assets/site.js?v={VER}" defer></script>
 </head>
 <body>
 {f'<div class="band"><div class="container"><span>{CONFIG["announcement"]}</span></div></div>' if CONFIG["announcement"] else ""}
@@ -505,7 +507,7 @@ shop = hero("Healing Balsam Shop","Herbs and spices, natural oils and butters, c
  </form>
 </aside>
 <script>window.SHOP={{"wa":"{CONFIG["whatsapp"]}","till":"{CONFIG["till"]}","items":{shop_data}}};</script>
-<script src="assets/shop.js" defer></script>
+<script src="assets/shop.js?v={VER}" defer></script>
 ''' + cta("Buying for your church or health ministry?","We supply remedy kits, literature and supplies in bulk for churches, health expos and training groups.",("https://wa.me/"+CONFIG["whatsapp"],"Ask about bulk orders"))
 
 # ---------------- GIVE ----------------

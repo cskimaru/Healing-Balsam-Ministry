@@ -31,7 +31,7 @@ m = Image.new('L', (2048, 2048), 0); ImageDraw.Draw(m).ellipse((0, 0, 2047, 2047
 img.putalpha(m.resize((512, 512), Image.LANCZOS))
 d = 'assets/img/'
 img.save(d+'logo-soft-512.png', optimize=True)
-img.resize((160, 160), Image.LANCZOS).save(d+'logo.webp', quality=90)
+img.resize((160, 160), Image.LANCZOS).save(d+'logo-soft.webp', quality=90)
 img.resize((192, 192), Image.LANCZOS).quantize(colors=160, method=Image.FASTOCTREE).save(d+'icon-192.png', optimize=True)
 img.quantize(colors=200, method=Image.FASTOCTREE).save(d+'icon-512.png', optimize=True)
 img.resize((48, 48), Image.LANCZOS).save(d+'favicon.png', optimize=True)
