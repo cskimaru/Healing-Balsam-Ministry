@@ -129,9 +129,9 @@ def icon(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 def img(src, alt, w, h, cls="poster", srcset=None, sizes=None, eager=False):
     ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ""
     return f'<div class="{cls} reveal"><img src="{src}"{ss} width="{w}" height="{h}" alt="{alt}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"></div>'
-MED = dict(src="assets/img/medical-missionary-studies.webp", srcset="assets/img/medical-missionary-studies-768.webp 768w, assets/img/medical-missionary-studies.webp 1200w", w=1200, h=800,
+MED = dict(src="assets/img/medical-missionary-studies.webp?v="+VER, srcset="assets/img/medical-missionary-studies-768.webp?v="+VER+" 768w, assets/img/medical-missionary-studies.webp?v="+VER+" 1200w", w=1200, h=800,
            alt="Poster: Healing Balsam Ministry Medical Missionary Studies, 29 Nov to 5 Dec 2026, Kibirech Location, Elgeyo Marakwet County")
-PRO = dict(src="assets/img/prophecy-studies.webp", srcset="assets/img/prophecy-studies-480.webp 480w, assets/img/prophecy-studies.webp 764w", w=764, h=1024,
+PRO = dict(src="assets/img/prophecy-studies.webp?v="+VER, srcset="assets/img/prophecy-studies-480.webp?v="+VER+" 480w, assets/img/prophecy-studies.webp?v="+VER+" 764w", w=764, h=1024,
            alt="Poster: Healing Balsam Ministry Prophecy Studies, 29 Nov to 5 Dec 2026, Kibirech Location, Elgeyo Marakwet County")
 EVENT_DATES = 'data-start="2026-11-29" data-end="2026-12-05"'
 def photo(caption): return f'<div class="photo reveal"><div>{icon("leaf")}<span>Photo: {caption}</span></div></div>'
@@ -154,7 +154,7 @@ def page(fname, title, desc, body):
 <link rel="canonical" href="{CONFIG["site_url"]}{"" if fname=="index.html" else fname}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{CONFIG["name"]}">
 <meta property="og:title" content="{title} | {CONFIG["name"]}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{CONFIG["site_url"]}assets/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{CONFIG["site_url"]}assets/img/og-image.jpg?v={VER}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png?v={VER}"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v={VER}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
