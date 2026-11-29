@@ -273,3 +273,4 @@ a.poster{display:block;transition:transform .3s}a.poster:hover{transform:transla
   .products{grid-template-columns:repeat(2,1fr)!important;gap:12px}.pbody{padding:12px}.product h3{font-size:1.1rem}.product p{display:none}
   .pfoot .btn{width:100%;justify-content:center}
 }
+.footer-brand .hide-sm{display:none}

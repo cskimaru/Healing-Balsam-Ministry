@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Healing Balsam Ministry">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef3ec"/>
+    </radialGradient>
+  </defs>
+  <!-- outer rings -->
+  <circle cx="60" cy="60" r="57" fill="url(#g)" stroke="#3f5e48" stroke-width="1.6"/>
+  <circle cx="60" cy="60" r="51.5" fill="none" stroke="#c9a24a" stroke-width=".9"/>
+  <!-- globe (soft wash behind) -->
+  <circle cx="60" cy="47" r="20" fill="#dfe8dc"/>
+  <path d="M40.5 45c6 3 12 2 15-1s9-4 13-1 9 3 11 1" fill="none" stroke="#b9cbb7" stroke-width="1"/>
+  <path d="M43 54c5-1 9 1 13 0s8-3 13-1" fill="none" stroke="#b9cbb7" stroke-width="1"/>
+  <!-- leaves -->
+  <path d="M60 64C53 58 47 48 49 33c9 5 13 17 11 31z" fill="#8fab8f" stroke="#3f5e48" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M60 64c7-6 13-16 11-31-9 5-13 17-11 31z" fill="#a9c1a6" stroke="#3f5e48" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M60 63c-2-8-5-15-9-24M60 63c2-8 5-15 9-24" fill="none" stroke="#3f5e48" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M60 64c-9-3-16-9-19-18 8 0 15 6 19 18zM60 64c9-3 16-9 19-18-8 0-15 6-19 18z" fill="#c7d6c3" stroke="#3f5e48" stroke-width="1" stroke-linejoin="round"/>
+  <!-- honey drop of balm -->
+  <path d="M60 22c2.6 3.4 3.8 5.6 3.8 7.4a3.8 3.8 0 01-7.6 0c0-1.8 1.2-4 3.8-7.4z" fill="#c9a24a"/>
+  <!-- open book -->
+  <path d="M60 70c-8-4.5-17-5.5-27-4v15c10-1.5 19-.5 27 4 8-4.5 17-5.5 27-4V66c-10-1.5-19-.5-27 4z" fill="#fbfaf6" stroke="#3f5e48" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M60 70v15" stroke="#3f5e48" stroke-width="1.2"/>
+  <path d="M38 70.5c6-.6 11 0 17 2.4M38 75c6-.6 11 0 17 2.4M82 70.5c-6-.6-11 0-17 2.4M82 75c-6-.6-11 0-17 2.4" fill="none" stroke="#9fb59d" stroke-width=".9" stroke-linecap="round"/>
+  <!-- motto stars -->
+  <path d="M60 94.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#c9a24a"/>
+  <path d="M46 92.5h9M65 92.5h9" stroke="#c9a24a" stroke-width=".8" stroke-linecap="round"/>
+</svg>
