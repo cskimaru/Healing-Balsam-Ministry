@@ -134,7 +134,7 @@ PRO = dict(src="assets/img/prophecy-studies.webp", srcset="assets/img/prophecy-s
 EVENT_DATES = 'data-start="2026-11-29" data-end="2026-12-05"'
 def photo(caption): return f'<div class="photo reveal"><div>{icon("leaf")}<span>Photo: {caption}</span></div></div>'
 
-LOGO = '<img src="assets/img/logo.svg" width="48" height="48" alt="Healing Balsam Ministry logo">'
+LOGO = '<img src="assets/img/logo.webp" width="48" height="48" alt="Healing Balsam Ministry logo">'
 
 NAV = [("index.html","Home"),("about.html","About"),("ministries.html","Ministries"),("training.html","Training"),
        ("events.html","Events"),("shop.html","Shop"),("media.html","Media"),("contact.html","Contact")]
@@ -153,7 +153,7 @@ def page(fname, title, desc, body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{CONFIG["name"]}">
 <meta property="og:title" content="{title} | {CONFIG["name"]}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{CONFIG["site_url"]}assets/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg"><link rel="alternate icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
