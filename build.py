@@ -5,24 +5,24 @@ Anything shown on the site with a yellow dashed highlight is a placeholder to re
 
 CONFIG = {
   "name": "Healing Balsam Ministry",
-    "phone": "+254 7XX XXX XXX",          # e.g. "+254 712 345 678"
-  "whatsapp": "2547XXXXXXXX",            # digits only, used for the WhatsApp link
-  "email": "info@EXAMPLE.org",          # replace with the real address
+    "phone": "+254 718 690204",
+  "whatsapp": "254718690204",            # digits only, used for WhatsApp links and all forms
+  "email": "",                           # optional: add an email address to show it on the site
   "location": "Kenya",                   # e.g. "Iten, Elgeyo Marakwet, Kenya"
   "site_url": "https://cskimaru.github.io/Healing-Balsam-Ministry/",  # change if you use a custom domain
   # Announcement bar shown at the top of every page. Set to "" to hide it.
   "announcement": '<b>Medical Missionary &amp; Prophecy Studies</b> · 29 Nov – 5 Dec 2026 · Kibirech Location, Elgeyo Marakwet County · <a href="events.html">Details →</a>',
   "youtube": "https://www.youtube.com/@kennedyonyango1593",
   "facebook": "",                        # full URL, or leave blank to hide
-  "mpesa_paybill": "XXXXXX",
-  "mpesa_account": "Healing Balsam",
-  "bank": "Bank name · Account name · Account no. XXXXXXXX",
+  "till": "8266026",                     # M-Pesa Buy Goods till number
   # Paste real YouTube video IDs (the part after watch?v=) to embed them on the Media page.
   "videos": [
     # ("dQw4w9WgXcQ", "Video title"),
   ],
 }
 
+def tel(): return CONFIG["phone"].replace(" ","")
+def email_li(): return f'<li><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></li>' if CONFIG["email"] else ""
 def ph(key):
     v = CONFIG[key]
     return f'<span class="ph">{v}</span>' if "X" in v else v
@@ -82,7 +82,7 @@ def page(fname, title, desc, body):
 {f'<div class="band"><div class="container"><span>{CONFIG["announcement"]}</span></div></div>' if CONFIG["announcement"] else ""}
 <div class="topbar"><div class="container">
   <span>Medical missionary work · Health evangelism · {CONFIG["location"]}</span>
-  <span class="hide-sm"><a href="tel:{CONFIG["phone"].replace(" ","")}">{CONFIG["phone"]}</a> &nbsp;·&nbsp; <a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></span>
+  <span class="hide-sm"><a href="tel:{CONFIG["phone"].replace(" ","")}">{CONFIG["phone"]}</a> &nbsp;·&nbsp; M-Pesa Till <b>{CONFIG["till"]}</b></span>
 </div></div>
 <header class="site"><div class="container nav">
   <a class="brand" href="index.html">{LOGO}<span><b>Healing Balsam</b><small>Ministry<span class="hide-sm"> · Learn · Practice · Apply</span></small></span></a>
@@ -101,7 +101,7 @@ def page(fname, title, desc, body):
     </div>
     <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV[1:])}</ul></div>
     <div><h4>Get involved</h4><ul><li><a href="contact.html#volunteer">Volunteer</a></li><li><a href="training.html">Train as a missionary</a></li><li><a href="contact.html#invite">Invite us</a></li><li><a href="give.html">Support the work</a></li><li><a href="contact.html#prayer">Prayer request</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>{CONFIG["location"]}</li><li><a href="tel:{CONFIG["phone"].replace(" ","")}">{CONFIG["phone"]}</a></li><li><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></li><li><a href="https://wa.me/{CONFIG["whatsapp"]}">Chat on WhatsApp</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>{CONFIG["location"]}</li><li><a href="tel:{CONFIG["phone"].replace(" ","")}">{CONFIG["phone"]}</a></li>{email_li()}<li><a href="https://wa.me/{CONFIG["whatsapp"]}">Chat on WhatsApp</a></li><li>M-Pesa Till: <b style="color:#fff">{CONFIG["till"]}</b></li></ul></div>
   </div>
   <div class="fbottom"><span>© <span id="yr">2026</span> {CONFIG["name"]}. All rights reserved.</span><span>Learn · Practice · Apply. Healthy People, A Healthier Community.</span></div>
 </div></footer>
@@ -311,12 +311,12 @@ training = hero("Medical Missionary Training","Equipping workers to take the hea
 
 <section class="alt" id="apply"><div class="container" style="max-width:760px">
  <div class="center" style="margin-bottom:30px"><span class="eyebrow">Apply</span><h2>Training enquiry</h2><p class="lead">Send us your details and we will reply with dates, requirements and costs.</p></div>
- <form data-mailto="{CONFIG["email"]}" data-subject="Training enquiry">
+ <form data-wa="{CONFIG["whatsapp"]}" data-subject="Training enquiry">
   <div class="row"><div><label for="t1">Full name</label><input id="t1" name="Name" required></div><div><label for="t2">Phone / WhatsApp</label><input id="t2" name="Phone" required></div></div>
   <div class="row"><div><label for="t3">Email</label><input id="t3" type="email" name="Email"></div><div><label for="t4">Programme of interest</label><select id="t4" name="Programme"><option>Home Remedies Workshop</option><option>Medical Missionary Course</option><option>Health Ministry Leaders</option><option>Not sure yet</option></select></div></div>
   <label for="t5">Tell us a little about yourself</label><textarea id="t5" name="About"></textarea>
   <button class="btn" type="submit">Send enquiry</button>
-  <div class="notice">Your email app should now open with the message ready to send. If it doesn't, write to us at {CONFIG["email"]} or WhatsApp {CONFIG["phone"]}.</div>
+  <div class="notice">WhatsApp should now open with your message ready. Just press send. If it doesn't open, call or WhatsApp us on {CONFIG["phone"]}.</div>
  </form>
 </div></section>
 '''
@@ -390,23 +390,30 @@ give = hero("Support the Work","Your gift takes free health care, training and t
  <div class="reveal">
   <span class="eyebrow">How to give</span><h2>Ways to give</h2>
   <dl>
-   <div class="pay"><dt>M-Pesa Paybill</dt><dd>Business no: <b>{ph("mpesa_paybill")}</b> · Account: <b>{CONFIG["mpesa_account"]}</b></dd></div>
-   <div class="pay"><dt>Bank transfer</dt><dd>{ph("bank")}</dd></div>
-   <div class="pay"><dt>International donors</dt><dd>Contact us at <a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a> for international giving options.</dd></div>
+   <div class="pay" style="background:#fff;border:2px solid var(--green-600)"><dt>M-Pesa · Buy Goods &amp; Services</dt>
+    <dd style="margin:10px 0"><span style="font-size:.85rem">Till number</span><br><b style="font-family:var(--serif);font-size:2.4rem;color:var(--green-900);letter-spacing:.06em">{CONFIG["till"]}</b>
+    <button type="button" class="amt" data-copy="{CONFIG["till"]}" style="margin-left:10px;padding:6px 14px;font-size:.85rem">Copy</button></dd>
+    <dd><ol style="margin:8px 0 0;padding-left:20px;line-height:1.9">
+     <li>Open <b>M-Pesa</b> on your phone (or the M-Pesa app)</li>
+     <li>Select <b>Lipa na M-Pesa</b></li>
+     <li>Select <b>Buy Goods and Services</b></li>
+     <li>Enter till number <b>{CONFIG["till"]}</b></li>
+     <li>Enter the amount, then your M-Pesa PIN, and confirm</li></ol></dd></div>
+   <div class="pay"><dt>Giving from outside Kenya?</dt><dd>Call or WhatsApp us on <a href="https://wa.me/{CONFIG["whatsapp"]}">{CONFIG["phone"]}</a> and we will share other ways to give.</dd></div>
   </dl>
   <p style="margin-top:18px;color:var(--muted)">“Freely ye have received, freely give.” Matthew 10:8</p>
  </div>
  <div class="card reveal" style="background:#fff">
   <h3>Let us know about your gift</h3>
-  <p>Choose an amount and a purpose, and we will send a thank-you and a report on how your gift was used.</p>
+  <p>Already sent your gift to Till {CONFIG["till"]}? Tell us what it is for, and we will send a thank-you and a report on how it was used.</p>
   <div class="give-amounts"><button type="button" class="amt" data-v="KES 1,000">KES 1,000</button><button type="button" class="amt on" data-v="KES 5,000">KES 5,000</button><button type="button" class="amt" data-v="KES 10,000">KES 10,000</button><button type="button" class="amt" data-v="Other">Other</button></div>
-  <form data-mailto="{CONFIG["email"]}" data-subject="Donation pledge">
+  <form data-wa="{CONFIG["whatsapp"]}" data-subject="Donation pledge">
    <input type="hidden" id="amount" name="Amount" value="KES 5,000">
    <label for="g1">Name</label><input id="g1" name="Name" required>
    <label for="g2">Phone or email</label><input id="g2" name="Contact" required>
    <label for="g3">Designate my gift to</label><select id="g3" name="Purpose"><option>Where most needed</option><option>Medical camps</option><option>Missionary training</option><option>Literature</option><option>Transport</option></select>
    <button class="btn gold" type="submit" style="width:100%;justify-content:center">Send pledge</button>
-   <div class="notice">Thank you! Your email app should now open with your pledge ready to send.</div>
+   <div class="notice">Thank you! WhatsApp should now open so you can let us know about your gift.</div>
   </form>
  </div>
 </div></section>
@@ -417,19 +424,19 @@ contact = hero("Contact Us","Invite us, volunteer with us, send a prayer request
 <section><div class="container grid g3">
  <div class="card reveal"><div class="icon">{icon("pin")}</div><h3>Location</h3><p>{CONFIG["location"]}<br><span class="ph">Add a physical address or P.O. Box</span></p></div>
  <div class="card reveal"><div class="icon">{icon("mic")}</div><h3>Call / WhatsApp</h3><p><a href="tel:{CONFIG["phone"].replace(" ","")}">{CONFIG["phone"]}</a><br><a href="https://wa.me/{CONFIG["whatsapp"]}">Chat on WhatsApp →</a></p></div>
- <div class="card reveal"><div class="icon">{icon("book")}</div><h3>Email</h3><p><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a><br>We reply within a few days.</p></div>
+ <div class="card reveal"><div class="icon">{icon("heart")}</div><h3>Give via M-Pesa</h3><p>Buy Goods Till<br><b style="font-size:1.3rem;color:var(--green-900)">{CONFIG["till"]}</b><br><a href="give.html">More ways to support →</a></p></div>
 </div></section>
 
 <section class="alt" id="invite"><div class="container split" style="align-items:start">
  <div class="reveal"><span class="eyebrow">Invite us</span><h2>Bring an outreach to your community</h2>
  <p class="lead">Tell us about your church, school or village and the kind of programme you have in mind.</p>
  <ul class="checks"><li>Free medical camp</li><li>Health evangelism series</li><li>Cooking or natural remedies workshop</li><li>Church health ministry training</li></ul></div>
- <form class="card" style="background:#fff" data-mailto="{CONFIG["email"]}" data-subject="Outreach invitation">
+ <form class="card" style="background:#fff" data-wa="{CONFIG["whatsapp"]}" data-subject="Outreach invitation">
   <div class="row"><div><label for="i1">Your name</label><input id="i1" name="Name" required></div><div><label for="i2">Phone</label><input id="i2" name="Phone" required></div></div>
   <div class="row"><div><label for="i3">Church / organisation</label><input id="i3" name="Organisation"></div><div><label for="i4">Location</label><input id="i4" name="Location" required></div></div>
   <label for="i5">Programme</label><select id="i5" name="Programme"><option>Medical camp</option><option>Health evangelism series</option><option>Workshop / training</option><option>Other</option></select>
   <label for="i6">Preferred dates &amp; details</label><textarea id="i6" name="Details"></textarea>
-  <button class="btn" type="submit">Send invitation</button><div class="notice">Your email app should now open with the invitation ready to send.</div>
+  <button class="btn" type="submit">Send invitation</button><div class="notice">WhatsApp should now open with your invitation ready. Just press send.</div>
  </form>
 </div></section>
 
@@ -437,17 +444,17 @@ contact = hero("Contact Us","Invite us, volunteer with us, send a prayer request
  <div class="reveal"><span class="eyebrow">Volunteer</span><h2>Serve with the team</h2>
  <p class="lead">Whatever your skill, there is a place for you in the medical missionary work.</p>
  <ul class="checks"><li>Doctors, nurses &amp; clinical officers</li><li>Therapists &amp; massage practitioners</li><li>Cooks &amp; nutrition helpers</li><li>Bible workers, singers &amp; youth leaders</li><li>Logistics, media &amp; general helpers</li></ul></div>
- <form class="card" data-mailto="{CONFIG["email"]}" data-subject="Volunteer application">
+ <form class="card" data-wa="{CONFIG["whatsapp"]}" data-subject="Volunteer application">
   <div class="row"><div><label for="v1">Name</label><input id="v1" name="Name" required></div><div><label for="v2">Phone</label><input id="v2" name="Phone" required></div></div>
   <label for="v3">Skills / profession</label><input id="v3" name="Skills">
   <label for="v4">Availability</label><input id="v4" name="Availability" placeholder="e.g. weekends, school holidays">
-  <button class="btn" type="submit">Sign me up</button><div class="notice">Thank you! Your email app should now open with your details.</div>
+  <button class="btn" type="submit">Sign me up</button><div class="notice">Thank you! WhatsApp should now open with your details ready. Just press send.</div>
  </form>
 </div></section>
 
 <section class="dark" id="prayer"><div class="container" style="max-width:760px">
  <div class="center" style="margin-bottom:30px"><span class="eyebrow">Prayer</span><h2>Send a prayer request</h2><p class="lead">“The prayer of faith shall save the sick, and the Lord shall raise him up.” James 5:15</p></div>
- <form data-mailto="{CONFIG["email"]}" data-subject="Prayer request">
+ <form data-wa="{CONFIG["whatsapp"]}" data-subject="Prayer request">
   <div class="row"><div><label for="p1" style="color:#fff">Name (optional)</label><input id="p1" name="Name"></div><div><label for="p2" style="color:#fff">Phone or email (optional)</label><input id="p2" name="Contact"></div></div>
   <label for="p3" style="color:#fff">Your request</label><textarea id="p3" name="Request" required></textarea>
   <button class="btn gold" type="submit">Send request</button><div class="notice">Our team will be praying with you.</div>
