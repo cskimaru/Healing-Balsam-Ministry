@@ -1,0 +1,38 @@
+# Render (render.com) setup, the same hosting as nabec.co.ke.
+# Render runs build.py on every push to main and serves the result as a free static site.
+services:
+  - type: web
+    name: healing-balsam-ministry
+    runtime: static
+    branch: main
+    buildCommand: >-
+      python3 build.py &&
+      rm -rf public && mkdir public &&
+      cp -r *.html assets manifest.webmanifest robots.txt sitemap.xml .nojekyll public/
+    staticPublishPath: public
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=300

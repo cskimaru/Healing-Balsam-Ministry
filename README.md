@@ -27,7 +27,15 @@ To add a product, copy one line, give it a new `id`, edit it, then run `python3 
 Customers fill a cart, send the order to the ministry's WhatsApp, and pay via M-Pesa Till after the total is confirmed.
 The site never handles payments or stores customer data.
 
-## Publishing on GitHub Pages (free)
+## Hosting on Render + Cloudflare (same setup as nabec.co.ke)
+`render.yaml` tells Render how to build and serve the site. On every push to `main`, Render runs `build.py` and publishes the pages, with strict security headers.
+
+1. Sign in at render.com with GitHub, then choose **New → Blueprint** and pick this repository. Click **Apply**. The site goes live at `https://healing-balsam-ministry.onrender.com`.
+2. In Render, open the site, go to **Settings → Custom Domains**, and add your domain, e.g. `healingbalsam.co.ke` and `www.healingbalsam.co.ke`.
+3. In Cloudflare, add the domain, set the nameservers at your registrar to the two that Cloudflare gives you, then add the DNS records Render shows (a `CNAME` to `healing-balsam-ministry.onrender.com`).
+4. In `build.py`, set `site_url` to the new domain and push.
+
+## Publishing on GitHub Pages (free, alternative)
 1. Go to the repository's **Settings → Pages**.
 2. Under *Build and deployment*, choose **Deploy from a branch**, select **main** and **/ (root)**, then click **Save**.
 3. After a minute or two the site is live at `https://cskimaru.github.io/Healing-Balsam-Ministry/`.

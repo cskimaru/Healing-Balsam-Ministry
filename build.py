@@ -9,9 +9,9 @@ CONFIG = {
   "whatsapp": "254718690204",            # digits only, used for WhatsApp links and all forms
   "email": "",                           # optional: add an email address to show it on the site
   "location": "Kenya",                   # e.g. "Iten, Elgeyo Marakwet, Kenya"
-  "site_url": "https://cskimaru.github.io/Healing-Balsam-Ministry/",  # change if you use a custom domain
+  "site_url": "https://cskimaru.github.io/Healing-Balsam-Ministry/",  # set to your domain once it is live, e.g. "https://healingbalsam.co.ke/"
   # Announcement bar shown at the top of every page. Set to "" to hide it.
-  "announcement": '<b>Medical Missionary &amp; Prophecy Studies</b> · 29 Nov – 5 Dec 2026 · Kibirech Location, Elgeyo Marakwet County · <a href="events.html">Details →</a>',
+  "announcement": "",   # e.g. '<b>Medical Missionary Studies</b> · 1–7 March 2027 · Iten · <a href="events.html">Details →</a>'
   "youtube": "https://www.youtube.com/@kennedyonyango1593",
   "facebook": "",                        # full URL, or leave blank to hide
   "till": "8266026",                     # M-Pesa Buy Goods till number
@@ -239,7 +239,7 @@ home = f'''
   <p class="lead">Healing Balsam Ministry is a family of medical missionaries, health workers and volunteers who follow Christ's own method: we mingle with people, meet their health needs, win their confidence, and then invite them to follow Jesus.</p>
   <div class="verse">“What? know ye not that your body is the temple of the Holy Ghost which is in you?”<cite>1 Corinthians 6:19</cite></div>
   <div class="motto" style="margin-bottom:26px"><span>Learn</span><span>Practice</span><span>Apply</span></div>
-  <div class="btn-row"><a class="btn gold" href="events.html">Join the current studies</a><a class="btn ghost" href="ministries.html">Our ministries</a></div>
+  <div class="btn-row"><a class="btn gold" href="events.html">Outreach &amp; events</a><a class="btn ghost" href="ministries.html">Our ministries</a></div>
  </div>
  <div class="spot">
   <a class="poster" href="events.html" style="box-shadow:none"><img src="{MED["src"]}" srcset="{MED["srcset"]}" sizes="(max-width:980px) 92vw, 460px" width="1200" height="800" alt="{MED["alt"]}" fetchpriority="high" decoding="async"></a>
@@ -385,7 +385,7 @@ training = hero("Medical Missionary Training","Equipping workers to take the hea
  <div class="reveal"><span class="eyebrow">Train with us</span><h2>Learn to heal as Jesus healed</h2>
  <p class="lead">Our training is practical and hands-on, so you can serve your family, your church and your community as soon as you finish.</p>
  <p>You will learn in the classroom, in the kitchen, in the treatment room and in the field. Students take part in real outreaches and medical camps as part of their training.</p>
- <div class="btn-row"><a class="btn" href="#apply">Apply / Enquire</a><a class="btn outline" href="events.html">Current studies: Kibirech</a></div></div>
+ <div class="btn-row"><a class="btn" href="#apply">Apply / Enquire</a><a class="btn outline" href="events.html">Recent studies: Kibirech</a></div></div>
  {img(MED["src"],MED["alt"],1200,800,srcset=MED["srcset"],sizes="(max-width:980px) 92vw, 540px")}
 </div></section>
 
@@ -437,7 +437,7 @@ def feature(poster, tag, title, sub, topics, note):
 </article>"""
 events = hero("Outreach &amp; Events","Medical missionary studies, prophecy seminars, medical camps and workshops. Come, bring a friend, or serve with us.","Outreach & Events") + f"""
 <section><div class="container">
- <div class="center" style="margin-bottom:36px"><span class="eyebrow">Current programme</span><h2>Kibirech, Elgeyo Marakwet: two studies, one week</h2><p class="lead">Medical missionary studies by day and Bible prophecy studies, running together from 29 November to 5 December 2026.</p></div>
+ <div class="center" style="margin-bottom:36px"><span class="eyebrow">Recent programme</span><h2>Kibirech, Elgeyo Marakwet: two studies, one week</h2><p class="lead">Medical missionary studies by day and Bible prophecy studies, held together from 29 November to 5 December 2026. Would you like a programme like this in your area? <a href="contact.html#invite">Invite us</a>.</p></div>
  {feature(img(MED["src"],MED["alt"],1200,800,srcset=MED["srcset"],sizes="(max-width:980px) 92vw, 440px"),"Health","Medical Missionary Studies","Healthy people, a healthier community. Learn, practise and apply God's plan for health.",
    ["Natural remedies","Common diseases and their causes","Prevention and healthy living","Natural treatments","Nutrition and wellness","God's plan for health"],"“Your body is a temple of the Holy Spirit.” 1 Corinthians 6:19")}
  {feature(img(PRO["src"],PRO["alt"],764,1024,srcset=PRO["srcset"],sizes="(max-width:980px) 92vw, 380px"),"Bible","Prophecy Studies","Bible prophecy, current events and the soon return of Christ.",
@@ -477,7 +477,10 @@ media = hero("Media Library","Sermons, health lessons and outreach reports from 
 ''' + cta()
 
 # ---------------- SHOP ----------------
+SHOP_JS = None
 shop_data = json.dumps({x["id"]:{"name":x["name"],"price":x["price"],"unit":x["unit"]} for x in PRODUCTS})
+SHOP_JS = "window.SHOP=" + json.dumps({"wa":CONFIG["whatsapp"],"till":CONFIG["till"],"items":json.loads(shop_data)}) + ";\n"
+SHOP_VER = hashlib.md5(SHOP_JS.encode()).hexdigest()[:8]
 shop = hero("Healing Balsam Shop","Herbs and spices, natural oils and butters, clays and charcoal, healthy foods, hydrotherapy supplies and health books. Every purchase supports the medical missionary work.","Shop") + f'''
 <section><div class="container">
  <div class="howbuy reveal">
@@ -506,7 +509,7 @@ shop = hero("Healing Balsam Shop","Herbs and spices, natural oils and butters, c
   <p class="cart-note">We'll confirm availability, final price and delivery cost on WhatsApp. Then pay with M-Pesa <b>Buy Goods Till {CONFIG["till"]}</b>.</p>
  </form>
 </aside>
-<script>window.SHOP={{"wa":"{CONFIG["whatsapp"]}","till":"{CONFIG["till"]}","items":{shop_data}}};</script>
+<script src="assets/shop-data.js?v={SHOP_VER}"></script>
 <script src="assets/shop.js?v={VER}" defer></script>
 ''' + cta("Buying for your church or health ministry?","We supply remedy kits, literature and supplies in bulk for churches, health expos and training groups.",("https://wa.me/"+CONFIG["whatsapp"],"Ask about bulk orders"))
 
@@ -611,6 +614,7 @@ PAGES = {
 if __name__ == "__main__":
     for f,(t,d,b) in PAGES.items():
         open(f,"w",encoding="utf-8").write(page(f,t,d,b))
+    open("assets/shop-data.js","w",encoding="utf-8").write(SHOP_JS)
     u = CONFIG["site_url"]
     open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}{'' if f=='index.html' else f}</loc></url>\n" for f in PAGES) + "</urlset>\n")
