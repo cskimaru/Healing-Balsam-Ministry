@@ -9,7 +9,7 @@ CONFIG = {
   "whatsapp": "254718690204",            # digits only, used for WhatsApp links and all forms
   "email": "",                           # optional: add an email address to show it on the site
   "location": "Kenya",                   # e.g. "Iten, Elgeyo Marakwet, Kenya"
-  "site_url": "https://cskimaru.github.io/Healing-Balsam-Ministry/",  # set to your domain once it is live, e.g. "https://healingbalsam.co.ke/"
+  "site_url": "https://healingbalsam.co.ke/",  # the live web address; used for Google, sitemap and share previews
   # Announcement bar shown at the top of every page. Set to "" to hide it.
   "announcement": "",   # e.g. '<b>Medical Missionary Studies</b> · 1–7 March 2027 · Iten · <a href="events.html">Details →</a>'
   "youtube": "https://www.youtube.com/@kennedyonyango1593",
