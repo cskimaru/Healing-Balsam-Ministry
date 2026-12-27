@@ -33,7 +33,9 @@ The site never handles payments or stores customer data.
 1. Sign in at render.com with GitHub, then choose **New → Blueprint** and pick this repository. Click **Apply**. The site goes live at `https://healing-balsam-ministry.onrender.com`.
 2. In Render, open the site, go to **Settings → Custom Domains**, and add `healingbalsam.co.ke` and `www.healingbalsam.co.ke`.
 3. In Cloudflare, add the domain, set the nameservers at your registrar to the two that Cloudflare gives you, then add the DNS records Render shows (a `CNAME` to `healing-balsam-ministry.onrender.com`).
-4. `site_url` in `build.py` is already set to `https://healingbalsam.co.ke/`.
+4. In `build.py`, change `site_url` to `https://healingbalsam.co.ke/` and push. Until then it uses the free Render address.
+
+Steps 2–4 can wait until the domain is bought. The site works on the free Render address in the meantime.
 
 ## Publishing on GitHub Pages (free, alternative)
 1. Go to the repository's **Settings → Pages**.

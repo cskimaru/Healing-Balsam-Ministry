@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://healingbalsam.co.ke/sitemap.xml
+Sitemap: https://healing-balsam-ministry.onrender.com/sitemap.xml
